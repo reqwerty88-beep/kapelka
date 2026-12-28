@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Капелька в саду</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Спокойная 3D-бродилка: поливай сад, зажигай фонари в ночном лесу и наряжай ёлку на снежной горе." />
+    <meta property="og:title" content="Капелька в саду" />
+    <meta property="og:description" content="Спокойная 3D-бродилка: поливай сад, зажигай фонари в ночном лесу и наряжай ёлку на снежной горе." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ffe2ae" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="Игра: капелька гуляет по саду, камера за спиной"></canvas>
+    <div class="hud">
+      <div>
+        <h1 id="name">Капелька в саду</h1>
+        <div id="water" role="img" aria-label="Запас воды"></div>
+      </div>
+      <div class="stat">
+        <svg id="arrow" viewBox="0 0 30 30" aria-hidden="true">
+          <path
+            d="M15 3 25 25 15 20 5 25z"
+            fill="#ffd23f"
+            stroke="#0a3f7a"
+            stroke-width="3"
+            stroke-linejoin="round"
+          /></svg
+        ><span id="score"></span
+        ><button id="menuB" aria-label="Меню">
+          <svg width="22" height="22" viewBox="0 0 22 22">
+            <path
+              d="M3 5h16M3 11h16M3 17h16"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p id="hint">Сад засох! Иди по стрелке к цветку и нажми «Полить».</p>
+    <div id="say" hidden></div>
+    <div id="stick" aria-hidden="true"><div id="knob"></div></div>
+    <button id="pour">Полить</button><button id="jump">Прыжок</button>
+    <div id="msg" hidden>
+      <span id="txt"></span><br /><button id="next" hidden>В ночной лес</button>
+      <button id="ok">Гулять дальше</button>
+    </div>
+    <div id="menu" hidden>
+      <h2>Пауза</h2>
+      <div>
+        <button id="go">Продолжить</button><button id="g1">Уровень 1: сад</button
+        ><button id="g2">Уровень 2: ночной лес</button><button id="g3">Уровень 3: снежная гора</button>
+        <div class="two">
+          <button id="mus" aria-pressed="true">Музыка</button
+          ><button id="sfx" aria-pressed="true">Звуки</button>
+        </div>
+        <button id="new">Начать уровень заново</button>
+      </div>
+      <p id="padinfo">Есть геймпад? Подключи его и нажми любую кнопку.</p>
+    </div>
+
+    <!-- Порядок файлов важен: каждый следующий пользуется предыдущими -->
+    <script src="lib/three.min.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/level1.js"></script>
+    <script src="js/kapelka.js"></script>
+    <script src="js/ushastik.js"></script>
+    <script src="js/kotik.js"></script>
+    <script src="js/level2.js"></script>
+    <script src="js/level3.js"></script>
+    <script src="js/ezhiki.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
